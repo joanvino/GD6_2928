@@ -11,7 +11,7 @@ class Pesanan extends Model
     public const LUNAS = 'lunas';
     public const BATAL = 'batal';
 
-    protected $____ = [
+    protected $fillable = [
         'konser_id',
         'nama_pemesan',
         'email',

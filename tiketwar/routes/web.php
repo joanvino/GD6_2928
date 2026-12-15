@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\KonserController;
 use App\Models\Konser;
 use App\Models\Promotor; 
@@ -22,11 +23,17 @@ Route::get('/', function () {
     return view('home', compact('jumlahKonser', 'jumlahPromotor', 'totalSisa'));
 })->name('home');
 
+Route::get('/konser/{konser}/pesan', [PesananController::class, 'create'])
+    ->whereNumber('konser')->name('pesanan.create');
+
+Route::post('/konser/{konser}/pesan', [PesananController::class, 'store'])
+    ->whereNumber('konser')->name('pesanan.store');
+    
 Route::get('/konser', [KonserController::class, 'index'])->name('konser.index');
 
 Route::get('/konser/create', [KonserController::class, 'create'])
-
     ->name('konser.create');
+
 Route::post('/konser', [KonserController::class, 'store'])
     ->name('konser.store');
 
