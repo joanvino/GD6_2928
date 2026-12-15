@@ -24,6 +24,9 @@ Route::get('/', function () {
     return view('home', compact('jumlahKonser', 'jumlahPromotor', 'totalSisa'));
 })->name('home');
 
+Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])
+    ->name('laporan.pdf');
+
 Route::get('/laporan', [LaporanController::class, 'index']) // BARU
     ->name('laporan.index');
 
