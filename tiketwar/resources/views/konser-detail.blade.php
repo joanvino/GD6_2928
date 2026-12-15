@@ -29,6 +29,12 @@
             <p class="mb-1">Harga: Rp{{ number_format($konser->harga, 0, ',', '.') }}</p>
             <p>Sisa tiket: {{ $konser->sisa }}</p>
             <p>Tanggal: {{ date('d-m-Y', strtotime($konser->tanggal)) }}</p>
+            @if ($konser->deskripsi)
+                <div class="mb-3">
+                    <h5>Deskripsi</h5>
+                    <p>{{ $konser->deskripsi }}</p>
+                </div>
+            @endif
             
             @if ($konser->sisa > 0)
                 <button class="btn btn-primary">War Tiket Sekarang</button>
