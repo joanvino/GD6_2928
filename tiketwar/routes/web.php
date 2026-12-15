@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LaporanController; 
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\KonserController;
 use App\Models\Konser;
@@ -22,6 +23,9 @@ Route::get('/', function () {
 
     return view('home', compact('jumlahKonser', 'jumlahPromotor', 'totalSisa'));
 })->name('home');
+
+Route::get('/laporan', [LaporanController::class, 'index']) // BARU
+    ->name('laporan.index');
 
 Route::get('/pesanan', [PesananController::class, 'index'])
     ->name('pesanan.index');

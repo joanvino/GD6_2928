@@ -9,6 +9,8 @@
                 href="{{ route('promotor.index') }}">Promotor</a></li>
             <li class="nav-item"><a class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}"
                 href="{{ route('pesanan.index') }}">Pesanan</a></li>
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}"
+                href="{{ route('laporan.index') }}">Laporan</a></li> 
             <li class="nav-item"><a class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}"
                 href="{{ route('tentang') }}">Tentang</a></li>
             <li class="nav-item"><a class="nav-link {{ request()->routeIs('kontak') ? 'active' : '' }}"
