@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\KonserController;
+use App\Http\Controllers\Api\PesananController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,9 @@ Route::get('/ping', function () {
 
 Route::get('/konser', [KonserController::class, 'index'])
     ->name('api.konser.index');
-    
+
 Route::get('/konser/{konser}', [KonserController::class, 'show'])
     ->whereNumber('konser')->name('api.konser.show');
+
+Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store'])
+    ->whereNumber('konser')->name('api.pesanan.store');
