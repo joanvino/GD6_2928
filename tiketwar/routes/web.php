@@ -25,68 +25,62 @@ Route::get('/', function () {
     return view('home', compact('jumlahKonser', 'jumlahPromotor', 'totalSisa'));
 })->name('home');
 
-Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])
-    ->name('laporan.pdf');
+Route::view('/tentang', 'about')->name('tentang');
 
-Route::get('/laporan', [LaporanController::class, 'index']) // BARU
-    ->name('laporan.index');
-
-Route::get('/pesanan', [PesananController::class, 'index'])
-    ->name('pesanan.index');
-
-Route::patch('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])
-    ->whereNumber('pesanan')->name('pesanan.bayar');
-
-Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
-    ->whereNumber('pesanan')->name('pesanan.batal');
-
-Route::get('/konser/{konser}/pesan', [PesananController::class, 'create'])
-    ->whereNumber('konser')->name('pesanan.create');
-
-Route::post('/konser/{konser}/pesan', [PesananController::class, 'store'])
-    ->whereNumber('konser')->name('pesanan.store');
-    
 Route::get('/konser', [KonserController::class, 'index'])->name('konser.index');
-
-Route::get('/konser/create', [KonserController::class, 'create'])
-    ->name('konser.create');
-
-Route::post('/konser', [KonserController::class, 'store'])
-    ->name('konser.store');
-
 Route::get('/konser/{id}', [KonserController::class, 'show'])
     ->whereNumber('id')->name('konser.detail');
 
-Route::get('/konser/{id}/edit', [KonserController::class, 'edit'])
-     ->whereNumber('id')->name('konser.edit');
+Route::get('/konser/{konser}/pesan', [PesananController::class, 'create'])
+    ->whereNumber('konser')->name('pesanan.create');
+Route::post('/konser/{konser}/pesan', [PesananController::class, 'store'])
+    ->whereNumber('konser')->name('pesanan.store');
 
-Route::put('/konser/{id}', [KonserController::class, 'update'])
-    ->whereNumber('id')->name('konser.update');
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->middleware('guest')->name('login');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('guest')->name('login.proses');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')->name('logout');
 
-Route::delete('/konser/{id}', [KonserController::class, 'destroy'])
-    ->whereNumber('id')->name('konser.destroy');
+Route::middleware('auth')->group(function () { 
+    Route::get('/konser/create', [KonserController::class, 'create'])
+        ->name('konser.create');
+    Route::post('/konser', [KonserController::class, 'store'])
+        ->name('konser.store');
+    Route::get('/konser/{id}/edit', [KonserController::class, 'edit'])
+        ->whereNumber('id')->name('konser.edit');
+    Route::put('/konser/{id}', [KonserController::class, 'update'])
+        ->whereNumber('id')->name('konser.update');
+    Route::delete('/konser/{id}', [KonserController::class, 'destroy'])
+        ->whereNumber('id')->name('konser.destroy');
 
-Route::get('/promotor', [PromotorController::class, 'index'])->name('promotor.index');
+    Route::get('/pesanan', [PesananController::class, 'index'])
+        ->name('pesanan.index');
+    Route::patch('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])
+        ->whereNumber('pesanan')->name('pesanan.bayar');
+    Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
+        ->whereNumber('pesanan')->name('pesanan.batal');
 
-Route::get('/promotor/create', [PromotorController::class, 'create'])
-    ->name('promotor.create');
-    
-Route::post('/promotor', [PromotorController::class, 'store'])
-    ->name('promotor.store');
+    Route::get('/laporan', [LaporanController::class, 'index'])
+        ->name('laporan.index');
+    Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])
+        ->name('laporan.pdf');
 
-Route::get('/promotor/{id}', [PromotorController::class, 'show'])
-    ->whereNumber('id')->name('promotor.detail');
-
-Route::get('/promotor/{id}/edit', [PromotorController::class, 'edit'])
-     ->whereNumber('id')->name('promotor.edit');
-
-Route::put('/promotor/{id}', [PromotorController::class, 'update'])
-    ->whereNumber('id')->name('promotor.update');
-
-Route::delete('/promotor/{id}', [PromotorController::class, 'destroy'])
-    ->whereNumber('id')->name('promotor.destroy');
-
-Route::view('/tentang', 'about')->name('tentang');
+    Route::get('/promotor', [PromotorController::class, 'index'])->name('promotor.index');
+    Route::get('/promotor/create', [PromotorController::class, 'create'])
+        ->name('promotor.create');
+    Route::post('/promotor', [PromotorController::class, 'store'])
+        ->name('promotor.store');
+    Route::get('/promotor/{id}', [PromotorController::class, 'show'])
+        ->whereNumber('id')->name('promotor.detail');
+    Route::get('/promotor/{id}/edit', [PromotorController::class, 'edit'])
+        ->whereNumber('id')->name('promotor.edit');
+    Route::put('/promotor/{id}', [PromotorController::class, 'update'])
+        ->whereNumber('id')->name('promotor.update');
+    Route::delete('/promotor/{id}', [PromotorController::class, 'destroy'])
+        ->whereNumber('id')->name('promotor.destroy');
+});
 
 Route::get('/konser/kota/{kota}', function ($kota) use ($daftarKonser) {
 
@@ -101,11 +95,3 @@ Route::get('/konser/kota/{kota}', function ($kota) use ($daftarKonser) {
 
 Route::view('/kontak', 'kontak')->name('kontak');
 
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->middleware('guest')->name('login');
-    
-Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('guest')->name('login.proses');
-
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')->name('logout');
