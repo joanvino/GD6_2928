@@ -15,7 +15,7 @@ Route::get('/ping', function () {
 });
 
 Route::post('/login', [TokenController::class, 'store'])
-    ->name('api.login');
+    ->middleware('throttle:login')->name('api.login');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [TokenController::class, 'destroy'])
