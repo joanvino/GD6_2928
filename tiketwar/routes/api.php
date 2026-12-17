@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\TokenController;
 use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
 use Illuminate\Http\Request;
@@ -11,6 +12,17 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/ping', function () {
     return response()->json(['pesan' => 'API TiketWar aktif']);
+});
+
+Route::post('/login', [TokenController::class, 'store'])
+    ->name('api.login');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [TokenController::class, 'destroy'])
+        ->name('api.logout');
+
+    Route::get('/admin/pesanan', [PesananController::class, 'index'])
+        ->name('api.admin.pesanan.index');
 });
 
 Route::get('/konser', [KonserController::class, 'index'])
