@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanController; 
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\KonserController;
@@ -99,3 +100,12 @@ Route::get('/konser/kota/{kota}', function ($kota) use ($daftarKonser) {
 })->whereAlpha('kota')->name('konser.kota');
 
 Route::view('/kontak', 'kontak')->name('kontak');
+
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->middleware('guest')->name('login');
+    
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('guest')->name('login.proses');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')->name('logout');
