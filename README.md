@@ -34,3 +34,8 @@ Soal 5 – API CRUD konser
 
 Pertanyaan: Mengapa hapus memakai 204, dan mengapa konser dengan pesanan tidak boleh dihapus begitu saja?
 Jawaban: 204 No Content berarti operasi berhasil dan memang tidak ada isi untuk dikembalikan, sedangkan 200 biasanya membawa isi. Konser yang sudah punya pesanan tidak boleh dihapus karena pesanan (data transaksi pelanggan, termasuk yang sudah lunas) akan kehilangan induknya sehingga data keuangan rusak. Foreign key restrictOnDelete juga akan menolaknya dengan error database, jadi lebih baik dicek dulu dan dijawab 409 yang jelas.
+
+Soal 6 – API bayar dan batal
+
+Pertanyaan: Mengapa status diperiksa di dalam transaksi setelah lockForUpdate?
+Jawaban: Pemeriksaan status harus dilakukan setelah baris dikunci agar tidak terjadi race condition. Jika status diperiksa sebelum penguncian, dua permintaan yang berjalan bersamaan dapat membaca status menunggu_bayar dan sama-sama memproses pembatalan, sehingga stok dikembalikan dua kali. Dengan lockForUpdate, permintaan kedua harus menunggu hingga transaksi pertama selesai. Setelah itu, permintaan kedua membaca status terbaru, yaitu batal, sehingga pembatalan ditolak dengan kode HTTP 409.
