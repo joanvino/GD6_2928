@@ -14,4 +14,10 @@ Soal 1 – Filter konser berdasarkan kota
 
 Pertanyaan: Mengapa filter ini aman dari SQL injection?
 Jawaban: Query Builder/Eloquent memakai prepared statement dengan parameter terikat (bound parameter). Nilai kota dikirim ke database terpisah dari teks SQL, sehingga selalu diperlakukan sebagai data, bukan sebagai perintah SQL. Input seperti ' OR 1=1 -- hanya dicari sebagai nama kota dan tidak ditemukan.
-Hasil uji (screenshot Postman): GET /api/konser, GET /api/konser?kota=Bandung, GET /api/konser?kota=Narnia ("data": []).
+
+Soal 2 – Token dengan ability terbatas
+
+Pertanyaan: Apa bedanya 401 dan 403, dan token mana yang menghasilkan masing-masing?
+Jawaban: 401 (Unauthorized) berarti server tidak mengenali identitas: token tidak ada, salah, kedaluwarsa, atau sudah dicabut. 403 (Forbidden) berarti identitas dikenali tetapi tidak berhak. Tanpa token, atau token yang sudah dicabut, menghasilkan 401. Token lain dengan ability konser:baca menghasilkan 403 di /api/admin/pesanan, sedangkan token dari /api/login (ability pesanan:baca) menghasilkan 200.
+
+
