@@ -23,6 +23,9 @@
                 <li class="nav-item d-flex align-items-center me-2">
                     <span class="navbar-text">{{ auth()->user()->name }}</span>
                 </li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('akun.*') ? 'active' : '' }}"
+                    href="{{ route('akun.password') }}">Ganti Sandi</a>
+                </li>
                 <li class="nav-item">
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
