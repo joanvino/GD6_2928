@@ -30,4 +30,7 @@ Soal 4 – Ganti kata sandi admin
 Pertanyaan: Apa dampaknya bila migrate:fresh --seed dijalankan lagi setelah sandi diganti?
 Jawaban: migrate:fresh menghapus semua tabel, lalu AdminSeeder membuat ulang admin dengan ADMIN_PASSWORD dari .env. Sandi baru hilang dan sandi kembali ke nilai lama di .env. Seluruh data lain juga ikut terhapus dan di-seed ulang.
 
+Soal 5 – API CRUD konser
 
+Pertanyaan: Mengapa hapus memakai 204, dan mengapa konser dengan pesanan tidak boleh dihapus begitu saja?
+Jawaban: 204 No Content berarti operasi berhasil dan memang tidak ada isi untuk dikembalikan, sedangkan 200 biasanya membawa isi. Konser yang sudah punya pesanan tidak boleh dihapus karena pesanan (data transaksi pelanggan, termasuk yang sudah lunas) akan kehilangan induknya sehingga data keuangan rusak. Foreign key restrictOnDelete juga akan menolaknya dengan error database, jadi lebih baik dicek dulu dan dijawab 409 yang jelas.
