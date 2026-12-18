@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\LaporanController;
 use App\Http\Controllers\Api\TokenController;
 use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
@@ -36,6 +37,9 @@ Route::middleware('auth:sanctum')->group(function () {
         ->whereNumber('pesanan')->name('api.pesanan.bayar');
     Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
         ->whereNumber('pesanan')->name('api.pesanan.batal');
+
+    Route::get('/admin/laporan', [LaporanController::class, 'index'])
+        ->name('api.admin.laporan');
 });
 
 Route::get('/konser', [KonserController::class, 'index'])

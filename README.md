@@ -39,3 +39,7 @@ Soal 6 – API bayar dan batal
 
 Pertanyaan: Mengapa status diperiksa di dalam transaksi setelah lockForUpdate?
 Jawaban: Pemeriksaan status harus dilakukan setelah baris dikunci agar tidak terjadi race condition. Jika status diperiksa sebelum penguncian, dua permintaan yang berjalan bersamaan dapat membaca status menunggu_bayar dan sama-sama memproses pembatalan, sehingga stok dikembalikan dua kali. Dengan lockForUpdate, permintaan kedua harus menunggu hingga transaksi pertama selesai. Setelah itu, permintaan kedua membaca status terbaru, yaitu batal, sehingga pembatalan ditolak dengan kode HTTP 409.
+
+Soal 7 – API laporan
+
+Jawaban: Database mampu mengolah data secara langsung dengan bantuan indeks dan fungsi agregasi, sehingga aplikasi hanya menerima hasil akhirnya. Sementara itu, penggunaan PHP mengharuskan seluruh data diambil terlebih dahulu ke memori untuk diproses satu per satu. Akibatnya, waktu pemrosesan menjadi lebih lama dan penggunaan memori meningkat, terutama ketika jumlah data semakin banyak.
