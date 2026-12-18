@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanController; 
 use App\Http\Controllers\PesananController;
@@ -43,7 +44,12 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
 
-Route::middleware('auth')->group(function () { 
+Route::middleware('auth')->group(function () {
+    Route::get('/akun/password', [AkunController::class, 'password'])
+        ->name('akun.password');
+    Route::put('/akun/password', [AkunController::class, 'updatePassword'])
+        ->name('akun.password.update');
+
     Route::get('/konser/create', [KonserController::class, 'create'])
         ->name('konser.create');
     Route::post('/konser', [KonserController::class, 'store'])

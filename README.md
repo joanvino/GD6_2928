@@ -25,3 +25,9 @@ Soal 3 – Token kedaluwarsa
 Pertanyaan: Mengapa token yang tidak pernah kedaluwarsa berbahaya bila bocor?
 Jawaban: Siapa pun yang memegang token itu bisa bertindak sebagai admin, dan akses itu tidak berhenti sendiri. Token yang bocor (log, riwayat, screenshot, perangkat yang dicuri) tetap bisa dipakai bertahun-tahun sampai ada yang sadar dan mencabutnya. Masa berlaku membatasi jendela penyalahgunaan.
 
+Soal 4 – Ganti kata sandi admin
+
+Pertanyaan: Apa dampaknya bila migrate:fresh --seed dijalankan lagi setelah sandi diganti?
+Jawaban: migrate:fresh menghapus semua tabel, lalu AdminSeeder membuat ulang admin dengan ADMIN_PASSWORD dari .env. Sandi baru hilang dan sandi kembali ke nilai lama di .env. Seluruh data lain juga ikut terhapus dan di-seed ulang.
+
+
