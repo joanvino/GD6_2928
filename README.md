@@ -20,4 +20,8 @@ Soal 2 – Token dengan ability terbatas
 Pertanyaan: Apa bedanya 401 dan 403, dan token mana yang menghasilkan masing-masing?
 Jawaban: 401 (Unauthorized) berarti server tidak mengenali identitas: token tidak ada, salah, kedaluwarsa, atau sudah dicabut. 403 (Forbidden) berarti identitas dikenali tetapi tidak berhak. Tanpa token, atau token yang sudah dicabut, menghasilkan 401. Token lain dengan ability konser:baca menghasilkan 403 di /api/admin/pesanan, sedangkan token dari /api/login (ability pesanan:baca) menghasilkan 200.
 
+Soal 3 – Token kedaluwarsa
+
+Pertanyaan: Mengapa token yang tidak pernah kedaluwarsa berbahaya bila bocor?
+Jawaban: Siapa pun yang memegang token itu bisa bertindak sebagai admin, dan akses itu tidak berhenti sendiri. Token yang bocor (log, riwayat, screenshot, perangkat yang dicuri) tetap bisa dipakai bertahun-tahun sampai ada yang sadar dan mencabutnya. Masa berlaku membatasi jendela penyalahgunaan.
 
